@@ -1,0 +1,15 @@
+{
+  "name": "revuo-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Embeddable storefront reviews widget",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0"
+  }
+}

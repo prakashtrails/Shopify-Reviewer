@@ -1,0 +1,12 @@
+{
+  "imports": {
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2"
+  },
+  "_comment": "edge functions handle untyped JSON from Shopify/Supabase; `any` is idiomatic at those boundaries, so no-explicit-any is excluded. Type safety is still enforced via `deno check`.",
+  "lint": {
+    "rules": {
+      "tags": ["recommended"],
+      "exclude": ["no-explicit-any"]
+    }
+  }
+}

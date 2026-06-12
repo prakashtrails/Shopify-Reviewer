@@ -1,0 +1,39 @@
+{%- comment -%}
+  Revuo Reviews — storefront widget snippet.
+
+  Install:
+  1. Upload the built `revuo-widget.js` to a CDN/static host (or Shopify Files)
+     and put its URL in `revuo_widget_url` below (or a theme setting).
+  2. Copy this file to your theme: Online Store > Themes > Edit code >
+     Snippets > add `revuo-reviews.liquid`.
+  3. In your product template (sections/main-product.liquid), render the full
+     block where you want reviews:        {% render 'revuo-reviews' %}
+  4. To show the compact star badge near the title:
+        {% render 'revuo-reviews', badge_only: true %}
+
+  Set these two values (from the app's Settings > Integration screen):
+{%- endcomment -%}
+
+{%- assign revuo_api_base = 'https://YOUR-PROJECT-REF.supabase.co/functions/v1/public-api' -%}
+{%- assign revuo_shop_token = 'YOUR_SHOP_PUBLIC_TOKEN' -%}
+{%- assign revuo_widget_url = 'https://YOUR-CDN/revuo-widget.js' -%}
+{%- assign revuo_accent = '#111827' -%}
+
+<script>
+  window.RevuoConfig = {
+    apiBase: {{ revuo_api_base | json }},
+    shopToken: {{ revuo_shop_token | json }},
+    accent: {{ revuo_accent | json }}
+  };
+</script>
+
+{%- if badge_only -%}
+  <span class="revuo-badge" data-product-id="{{ product.id }}"></span>
+{%- else -%}
+  <div id="revuo-reviews"
+       data-product-id="{{ product.id }}"
+       data-product-title="{{ product.title | escape }}"
+       data-product-handle="{{ product.handle }}"></div>
+{%- endif -%}
+
+<script src="{{ revuo_widget_url }}" defer></script>
